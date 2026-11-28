@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "screens": [
+    {
+      "id": "launch",
+      "title": "Launch menu",
+      "group": "Launch",
+      "section": "Preflight",
+      "scenePath": "res://addons/screen_map/demo/launch.tscn",
+      "imagePath": "res://addons/screen_map/demo/launch.png"
+    },
+    {
+      "id": "settings",
+      "title": "Flight settings",
+      "group": "Launch",
+      "section": "Preflight",
+      "scenePath": "res://addons/screen_map/demo/settings.tscn",
+      "imagePath": "res://addons/screen_map/demo/settings.png"
+    },
+    {
+      "id": "flight",
+      "title": "In flight",
+      "group": "Mission",
+      "section": "Operations",
+      "scenePath": "res://addons/screen_map/demo/flight.tscn",
+      "imagePath": "res://addons/screen_map/demo/flight.png"
+    },
+    {
+      "id": "pause",
+      "title": "Paused",
+      "group": "Mission",
+      "section": "Operations",
+      "scenePath": "res://addons/screen_map/demo/pause.tscn",
+      "imagePath": "res://addons/screen_map/demo/pause.png"
+    },
+    {
+      "id": "results",
+      "title": "Flight report",
+      "group": "Debrief",
+      "section": "Operations",
+      "scenePath": "res://addons/screen_map/demo/results.tscn",
+      "imagePath": "res://addons/screen_map/demo/results.png"
+    }
+  ],
+  "routes": [
+    {
+      "from": "launch",
+      "to": "flight",
+      "label": "Begin flight",
+      "condition": "",
+      "effect": "Crossfade",
+      "duration": 0.35
+    },
+    {
+      "from": "launch",
+      "to": "settings",
+      "label": "Flight settings",
+      "condition": "",
+      "effect": "Slide left",
+      "duration": 0.35
+    },
+    {
+      "from": "settings",
+      "to": "launch",
+      "label": "Return to launch",
+      "condition": "",
+      "effect": "Slide right",
+      "duration": 0.35
+    },
+    {
+      "from": "flight",
+      "to": "pause",
+      "label": "Pause",
+      "condition": "",
+      "effect": "Crossfade",
+      "duration": 0.35
+    },
+    {
+      "from": "pause",
+      "to": "flight",
+      "label": "Resume",
+      "condition": "",
+      "effect": "Crossfade",
+      "duration": 0.35
+    },
+    {
+      "from": "flight",
+      "to": "results",
+      "label": "Complete flight",
+      "condition": "",
+      "effect": "Fade through black",
+      "duration": 0.35
+    },
+    {
+      "from": "pause",
+      "to": "launch",
+      "label": "Return to launch",
+      "condition": "",
+      "effect": "Fade through black",
+      "duration": 0.35
+    },
+    {
+      "from": "results",
+      "to": "launch",
+      "label": "Return to launch",
+      "condition": "",
+      "effect": "Crossfade",
+      "duration": 0.35
+    }
+  ]
+}

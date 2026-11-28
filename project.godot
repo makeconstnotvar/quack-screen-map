@@ -1,0 +1,23 @@
+config_version=5
+
+[application]
+config/name="Quack Screen Map"
+run/main_scene="res://addons/screen_map/demo/launch.tscn"
+config/features=PackedStringArray("4.5", "C#", "GL Compatibility")
+config/use_custom_user_dir=true
+config/custom_user_dir_name="quack-screen-map-demo"
+
+[display]
+window/size/viewport_width=390
+window/size/viewport_height=844
+window/stretch/mode="canvas_items"
+
+[dotnet]
+project/assembly_name="QuackScreenMap"
+
+[editor_plugins]
+enabled=PackedStringArray("res://addons/screen_map/plugin.cfg")
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

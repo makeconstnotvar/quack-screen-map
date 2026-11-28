@@ -1,0 +1,36 @@
+name: Publish add-on ZIP
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package the add-on
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="quack-screen-map-${GITHUB_REF_NAME#v}.zip"
+          git archive --format=zip -o "$archive" HEAD addons/screen_map
+          sha256sum "$archive" > "$archive.sha256"
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="quack-screen-map-${GITHUB_REF_NAME#v}.zip"
+          release_options=()
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then
+            release_options+=(--prerelease)
+          fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "Quack Screen Map $GITHUB_REF_NAME" --generate-notes \
+            "${release_options[@]}" "$archive" "$archive.sha256"

@@ -1,0 +1,6 @@
+.godot/
+.mono/
+*.csproj.user
+*.sln.DotSettings.user
+.DS_Store
+*.tmp
