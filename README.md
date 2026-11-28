@@ -2,9 +2,13 @@
 
 Map the screens and states of a Godot interface on a single editor canvas. Attach screenshots to scenes, group related states, draw navigation routes, and preview the transition between two states.
 
+![Screen Map with the five-state Orbit Log demo](docs/screen-map.png)
+
 ## Install
 
 Use **Godot 4.5.2 .NET or newer** and the .NET SDK required by your editor version. Copy the `addons/screen_map` directory from the release ZIP into your project's `addons/` directory. Build the C# project, enable **Quack Screen Map** in **Project → Project Settings → Plugins**, and open the **Screen Map** tab.
+
+The initial beta was tested on macOS with Godot 4.5.2 .NET and 4.7.2 .NET.
 
 To run the included demo from a checkout, open this repository's `project.godot` in Godot .NET, build its C# project, and choose **Screen Map → Load Demo**.
 
