@@ -19,7 +19,7 @@ To run the included demo from a checkout, open this repository's `project.godot`
 3. Add transitions in the selected card's details. Give each a destination, action label, optional condition, and preview effect.
 4. Choose **Save Map** and commit `screen_map.json` along with any screenshots you want to share with the team. Each editor keeps its canvas arrangement and arrow visibility locally.
 
-The canvas offers several layouts, a group picker, and a filter for connections touching the selected group. Drag the group header to move it. Scroll to pan vertically or hold Shift to pan horizontally. Hold Ctrl or Command while scrolling to zoom. Middle-button drag and Space-drag pan the canvas. On macOS, select a card with a screenshot and press **⌘C** to copy its PNG at the original resolution.
+The canvas offers several layouts, a group picker, and a filter for connections touching the selected group. Drag the group header to move it. Scroll to pan vertically or hold Shift to pan horizontally. Hold Ctrl or Command while scrolling to zoom. Middle-button drag and Space-drag pan the canvas. On macOS, select a card with a screenshot and press **⌘C** or choose **Copy PNG** to copy the image at its original resolution.
 
 The map stores authored states and routes. The preview plays the selected effect between the attached screenshots in the editor.
 

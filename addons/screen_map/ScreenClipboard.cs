@@ -23,10 +23,12 @@ internal static class ScreenClipboard
         }
         """;
 
-    public static bool IsCopyShortcut(InputEvent input) =>
-        input is InputEventKey && input.IsActionPressed("ui_copy", exactMatch: true) && OS.HasFeature("macos");
+    public static bool IsAvailable => OS.HasFeature("macos");
 
-    public static void CopyPng(Texture2D snapshot)
+    public static bool IsCopyShortcut(InputEvent input) =>
+        IsAvailable && input is InputEventKey && input.IsActionPressed("ui_copy", exactMatch: true);
+
+    public static bool CopyPng(Texture2D snapshot)
     {
         var path = snapshot.ResourcePath;
         string temporary = null;
@@ -41,7 +43,7 @@ internal static class ScreenClipboard
                     || image.SavePng(temporary) != Error.Ok)
                 {
                     GD.PushWarning("Could not encode the screen preview for the clipboard.");
-                    return;
+                    return false;
                 }
                 path = temporary;
             }
@@ -54,10 +56,12 @@ internal static class ScreenClipboard
             var error = process.StandardError.ReadToEnd().Trim();
             process.WaitForExit();
             if (process.ExitCode != 0) GD.PushWarning("Could not copy the screen preview. " + error);
+            return process.ExitCode == 0;
         }
         catch (Win32Exception error)
         {
             GD.PushWarning("Could not open the macOS pasteboard. " + error.Message);
+            return false;
         }
         finally
         {

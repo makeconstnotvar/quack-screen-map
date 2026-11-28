@@ -90,12 +90,13 @@ internal partial class ScreenMapEditor : VBoxContainer
             CustomMinimumSize = new Vector2(150 * UiScale, 0),
         };
         body.AddChild(surface);
-        canvas = new OverviewCanvas { Name = "Canvas" };
+        canvas = new OverviewCanvas { Name = "Canvas", CopyShortcutScope = this };
         surface.AddChild(canvas);
         canvas.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         canvas.CardPressed = SelectScreen;
         canvas.GroupPressed = SelectGroup;
         canvas.CardDoubleClicked = OpenScene;
+        canvas.ScreenshotCopied = copied => RefreshStatus(copied ? "Screenshot copied" : "Could not copy screenshot", !copied);
         canvas.ViewChanged = () => zoomReset.Text = $"{Math.Round(canvas.Zoom * 100)}%";
         canvas.LayoutChanged = () => layouts.Select((int)canvas.LayoutMode);
         canvas.FamilyVisibilityChanged = (id, visible) =>

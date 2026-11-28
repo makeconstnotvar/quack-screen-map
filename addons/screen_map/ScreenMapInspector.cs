@@ -66,6 +66,12 @@ internal partial class ScreenMapEditor
         inspectorContent.AddChild(imageActions);
         var screenshot = AddButton(imageActions, "Choose PNG…", () => imagePicker.PopupCenteredRatio(0.65f));
         screenshot.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        if (ScreenClipboard.IsAvailable)
+        {
+            var copy = AddButton(imageActions, "Copy PNG", () => canvas.HandleCopySelectedScreenshot(),
+                "Copy the full-size screenshot (⌘C)");
+            copy.Disabled = ReadTexture(screen.ImagePath) == null;
+        }
         var clear = AddButton(imageActions, "Clear", () => SetScreenshot(screen, ""), "Remove the screenshot from this screen");
         clear.Disabled = string.IsNullOrEmpty(screen.ImagePath);
         var imageFile = AddLabel(inspectorContent, PathLabel(screen.ImagePath, "Screenshot pending"));

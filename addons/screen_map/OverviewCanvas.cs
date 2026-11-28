@@ -50,6 +50,8 @@ public partial class OverviewCanvas : Control
     public Action ViewChanged;
     public Action LayoutChanged;
     public Action<string, bool> FamilyVisibilityChanged;
+    public Action<bool> ScreenshotCopied;
+    public Control CopyShortcutScope { get; set; }
     private ScreenMapEntry selectedSource;
     private string selectedFamilyId = "";
     public ScreenMapEntry SelectedSource
@@ -494,15 +496,29 @@ public partial class OverviewCanvas : Control
         ViewChanged?.Invoke();
     }
 
+    public Texture2D SelectedSnapshot =>
+        SelectedSource == null ? null : Cards.FirstOrDefault(card => card.Source == SelectedSource)?.Texture;
+
+    internal bool HandleCopySelectedScreenshot()
+    {
+        if (!ScreenClipboard.IsAvailable || SelectedSnapshot is not { } snapshot) return false;
+        var copied = ScreenClipboard.CopyPng(snapshot);
+        ScreenshotCopied?.Invoke(copied);
+        return true;
+    }
+
+    public override void _ShortcutInput(InputEvent input)
+    {
+        if (!IsVisibleInTree() || !ScreenClipboard.IsCopyShortcut(input)) return;
+        var viewport = GetViewport();
+        var focus = viewport.GuiGetFocusOwner();
+        if (focus == null || focus is LineEdit or TextEdit
+            || (focus != this && CopyShortcutScope?.IsAncestorOf(focus) != true)) return;
+        if (HandleCopySelectedScreenshot()) viewport.SetInputAsHandled();
+    }
+
     public override void _GuiInput(InputEvent input)
     {
-        if (SelectedSource != null && ScreenClipboard.IsCopyShortcut(input)
-            && Cards.FirstOrDefault(card => card.Source == SelectedSource)?.Texture is { } snapshot)
-        {
-            AcceptEvent();
-            ScreenClipboard.CopyPng(snapshot);
-            return;
-        }
         if (input is InputEventKey key && key.Keycode == Key.Space)
         {
             spaceHeld = key.Pressed;
